@@ -88,8 +88,8 @@ export class KeyExampleFactory {
   static registerShortcuts() {
     // Register an event key for Alt+L
     ztoolkit.Keyboard.register((ev, keyOptions) => {
-      ztoolkit.log(ev, keyOptions.keyboard);
-      if (keyOptions.keyboard.equals("shift,l")) {
+      ztoolkit.log(ev, keyOptions?.keyboard);
+      if (keyOptions?.keyboard?.equals("shift,l")) {
         addon.hooks.onShortcuts("larger");
       }
       if (ev.shiftKey && ev.key === "S") {

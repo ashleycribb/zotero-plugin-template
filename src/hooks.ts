@@ -5,6 +5,7 @@ import {
   PromptExampleFactory,
   UIExampleFactory,
 } from "./modules/examples";
+import { AIResearchExplorerFactory } from "./modules/aiResearchExplorer";
 import { config } from "../package.json";
 import { getString, initLocale } from "./utils/locale";
 import { registerPrefsScripts } from "./modules/preferenceScript";
@@ -59,6 +60,8 @@ async function onMainWindowLoad(win: Window): Promise<void> {
   UIExampleFactory.registerStyleSheet();
 
   UIExampleFactory.registerRightClickMenuItem();
+
+  AIResearchExplorerFactory.register();
 
   UIExampleFactory.registerRightClickMenuPopup();
 
