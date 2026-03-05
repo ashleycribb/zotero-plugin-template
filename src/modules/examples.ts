@@ -89,7 +89,7 @@ export class KeyExampleFactory {
     // Register an event key for Alt+L
     ztoolkit.Keyboard.register((ev, keyOptions) => {
       ztoolkit.log(ev, keyOptions.keyboard);
-      if (keyOptions.keyboard.equals("shift,l")) {
+      if (keyOptions.keyboard?.equals("shift,l")) {
         addon.hooks.onShortcuts("larger");
       }
       if (ev.shiftKey && ev.key === "S") {
@@ -148,9 +148,18 @@ export class UIExampleFactory {
     // item menuitem with icon
     ztoolkit.Menu.register("item", {
       tag: "menuitem",
-      id: "zotero-itemmenu-addontemplate-test",
-      label: getString("menuitem-label"),
-      commandListener: (ev) => addon.hooks.onDialogEvents("dialogExample"),
+      id: "zotero-itemmenu-aischolar-search",
+      label: "Search in AI Scholar",
+      commandListener: (ev) => {
+        const items = ZoteroPane.getSelectedItems();
+        if (items.length > 0) {
+          const title = items[0].getField("title");
+          if (title) {
+            const url = `http://localhost:5173/?q=${encodeURIComponent(title as string)}`;
+            Zotero.launchURL(url);
+          }
+        }
+      },
       icon: menuIcon,
     });
   }

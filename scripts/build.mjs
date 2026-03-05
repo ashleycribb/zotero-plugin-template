@@ -1,4 +1,6 @@
-import details from "../package.json" assert { type: "json" };
+import { createRequire } from "module";
+const require = createRequire(import.meta.url);
+const details = require("../package.json");
 import {
   Logger,
   clearFolder,
