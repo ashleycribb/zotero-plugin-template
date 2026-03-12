@@ -60,8 +60,6 @@ async function onMainWindowLoad(win: Window): Promise<void> {
 
   UIExampleFactory.registerRightClickMenuItem();
 
-  UIExampleFactory.registerRightClickMenuPopup();
-
   UIExampleFactory.registerWindowMenuWithSeparator();
 
   await UIExampleFactory.registerExtraColumn();
